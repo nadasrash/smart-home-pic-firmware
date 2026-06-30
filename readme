@@ -1,0 +1,24 @@
+# Smart Home Security System - PIC Firmware
+
+This is the PIC microcontroller firmware I wrote for a team smart-home
+security project. This repo contains my part (the firmware); the rest of
+the system (Raspberry Pi bridge, web dashboard) was built by teammates.
+
+## What the firmware does
+
+Runs on a PIC16F877A (MikroC) and:
+
+- reads a DHT11 temperature/humidity sensor (bit-banged protocol)
+- reads PIR motion and a gas sensor (digital inputs)
+- drives a 16x2 I2C LCD showing live readings
+- runs a latched buzzer-alarm state machine that triggers on gas or high
+  humidity and stays on until silenced
+- silences the alarm two ways: an INT0 hardware button interrupt, and a
+  UART command (with an ACK reply) so it can be silenced remotely
+- streams all sensor values + buzzer status over UART as a CSV line
+
+## Notes
+
+- Written in MikroC for PIC.
+- The alarm uses a latch + silence-flag so it doesn't re-trigger while the
+  condition persists but the user has already silenced it.
